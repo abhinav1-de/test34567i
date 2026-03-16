@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 8% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 6% 7%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 6% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 5% 13%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 0 4% 15%;
+    --muted-foreground: 0 3% 55%;
+
+    --accent: 0 72% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 4% 15%;
+    --input: 0 4% 15%;
+    --ring: 0 60% 45%;
+
+    --radius: 0.75rem;
+
+    --online: 142 71% 45%;
+
+    --sidebar-background: 0 8% 5%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 5% 13%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 4% 15%;
+    --sidebar-ring: 0 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background;
+  }
+
+  body {
+    @apply text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: linear-gradient(
+                  to bottom,
+                  #200505 0px,
+                  #180303 120px,
+                  #0d0101 260px,
+                  #0a0000 380px
+                ) no-repeat top,
+                #0a0000;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(0 8% 4%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(0 6% 20%);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(240 4% 30%);
+  }
+}
+
+@layer utilities {
+  .font-mono-display {
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+
+  /* ── Hero animated background ── */
+  .hero-gradient {
+    position: relative;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  /* Smooth moving purple orb — replaces the choppy gradient animation */
+  .hero-orb {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-orb::before,
+  .hero-orb::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.22;
+  }
+
+  /* Primary orb: moves in a wide ellipse */
+  .hero-orb::before {
+    width: 60%;
+    height: 70%;
+    background: radial-gradient(ellipse, #6b0f0f 0%, #2d0505 60%, transparent 100%);
+    top: -5%;
+    left: 5%;
+    animation: orbMove1 12s ease-in-out infinite;
+  }
+
+  /* Secondary orb: counter-movement for depth */
+  .hero-orb::after {
+    width: 45%;
+    height: 65%;
+    background: radial-gradient(ellipse, #7f1d1d 0%, #380808 60%, transparent 100%);
+    top: 10%;
+    right: 10%;
+    animation: orbMove2 9s ease-in-out infinite;
+  }
+
+  .purple-glow {
+    box-shadow: 0 0 80px 20px hsl(260 80% 50% / 0.15);
+  }
+
+  .card-hover {
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    border-color: hsl(240 4% 28%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px hsl(260 60% 30% / 0.15);
+  }
+
+  .shine-text {
+    background: linear-gradient(
+      120deg,
+      hsl(var(--foreground)) 0%,
+      hsl(0 0% 60%) 50%,
+      hsl(var(--foreground)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+  }
+
+  .glass {
+    background: hsl(240 10% 6% / 0.88);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid hsl(240 4% 20%);
+  }
+
+  .glass-card {
+    background: hsl(240 6% 8%);
+    border: 1px solid hsl(240 4% 16%);
+  }
+
+  .badge-glow {
+    box-shadow: 0 0 14px hsl(0 72% 48% / 0.35);
+  }
+
+  /* ── Brand hero: video-in-text effect ── */
+  .brand-hero-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-glow {
+    position: absolute;
+    width: 80%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(124, 58, 237, 0.4) 0%, transparent 70%);
+    filter: blur(64px);
+    pointer-events: none;
+    z-index: 0;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+
+  /* Canvas scales responsively — no background box, no blend mode hacks */
+  .brand-canvas {
+    display: block;
+    max-width: min(92vw, 900px);
+    height: auto;
+    z-index: 1;
+    position: relative;
+  }
+}
+
+/* ── Keyframes ── */
+
+/* Orb animations — use transform so the browser can GPU-accelerate them
+   and they never stop or snap like background animations do             */
+@keyframes orbMove1 {
+  0%   { transform: translate(0%,    0%);   }
+  25%  { transform: translate(55%,  -20%);  }
+  50%  { transform: translate(70%,   30%);  }
+  75%  { transform: translate(10%,   40%);  }
+  100% { transform: translate(0%,    0%);   }
+}
+
+@keyframes orbMove2 {
+  0%   { transform: translate(0%,   0%);  }
+  25%  { transform: translate(-50%, 20%); }
+  50%  { transform: translate(-30%,-30%); }
+  75%  { transform: translate(20%, -15%); }
+  100% { transform: translate(0%,   0%);  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.9; transform: scale(1.15); }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s ease-out forwards;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
